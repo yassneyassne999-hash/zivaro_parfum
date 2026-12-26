@@ -8,6 +8,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=20261226-4"><script defer src="script.js?v=20261226-4"></script>
+<style>
+.zivaro-floral-finale{position:relative;isolation:isolate;overflow:hidden;display:grid;justify-items:center;align-content:center;text-align:center;min-height:440px;padding:24px 16px 30px;background:radial-gradient(ellipse at 50% 42%,#44262a 0%,#21171b 48%,#161115 85%);color:#f5e5d1}
+#zivaro-floral-art{display:block;width:min(100%,375px);height:auto;image-rendering:pixelated;max-width:100%;aspect-ratio:14/15}
+.zivaro-floral-copy{padding:0 12px;position:relative}
+.zivaro-floral-copy p{font-size:clamp(20px,3vw,28px);font-weight:500;line-height:1.45;margin:0 0 9px}
+.zivaro-floral-copy span{display:block;font:600 13px Georgia,serif;letter-spacing:5px;color:#c9a77e;direction:ltr}
+@media(max-width:600px){.zivaro-floral-finale{min-height:0;padding:20px 10px 30px}#zivaro-floral-art{width:min(100%,320px)}}
+</style>
 </head>
 <body>
 <div class="announcement"><span data-ar="التوصيل مجاني • الدفع عند الاستلام في المغرب" data-fr="Livraison offerte • Paiement à la réception au Maroc">التوصيل مجاني • الدفع عند الاستلام في المغرب</span></div>
@@ -62,11 +70,85 @@
 <details><summary data-ar="كيفاش نخلص؟" data-fr="Comment payer ?">كيفاش نخلص؟</summary><p data-ar="الدفع عند استلام الطلب، ما كاين حتى أداء مسبق." data-fr="Vous payez à la réception. Aucun paiement préalable sur le site.">الدفع عند استلام الطلب، ما كاين حتى أداء مسبق.</p></details>
 <details><summary data-ar="شحال ثمن التوصيل؟" data-fr="Combien coûte la livraison ?">شحال ثمن التوصيل؟</summary><p data-ar="التوصيل مجاني. نأكدو معاك مدة التوصيل عبر واتساب." data-fr="La livraison est offerte. Le délai est confirmé avec vous sur WhatsApp.">التوصيل مجاني. نأكدو معاك مدة التوصيل عبر واتساب.</p></details>
 <details><summary data-ar="كيفاش نتبع الطلب ديالي؟" data-fr="Comment suivre ma commande ?">كيفاش نتبع الطلب ديالي؟</summary><p data-ar="تواصلي معنا على واتساب باش تعرفي حالة الطلب." data-fr="Contactez-nous sur WhatsApp pour connaître l'état de votre commande.">تواصلي معنا على واتساب باش تعرفي حالة الطلب.</p></details></section>
-</div></main>
+</div>
+<section class="zivaro-floral-finale" aria-labelledby="zivaro-floral-title">
+  <canvas id="zivaro-floral-art" width="280" height="300" aria-hidden="true"></canvas>
+  <div class="zivaro-floral-copy">
+    <p id="zivaro-floral-title" data-ar="شكراً على زيارتك" data-fr="Merci pour votre visite">شكراً على زيارتك</p>
+    <span>ZIVARO</span>
+  </div>
+</section>
+</main>
 <footer id="contact"><div class="footer-inner"><div><a class="wordmark" href="#top">ZIVARO<small>PARFUMS & BIJOUX</small></a><p data-ar="عطور وإكسسوارات لكل لحظة مميزة." data-fr="Parfums et bijoux pour vos moments précieux.">عطور وإكسسوارات لكل لحظة مميزة.</p></div><div><h3 data-ar="المتجر" data-fr="Boutique">المتجر</h3><a href="#collection" data-filter="parfum" data-ar="العطور" data-fr="Parfums">العطور</a><a href="#collection" data-filter="bijou" data-ar="الإكسسوارات" data-fr="Bijoux">الإكسسوارات</a></div><div><h3 data-ar="تواصل معنا" data-fr="Contact">تواصل معنا</h3><a href="https://wa.me/212632733391" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/_zivaro_shop_/" target="_blank" rel="noopener">Instagram</a></div></div><div class="footer-bottom">© 2026 ZIVARO</div></footer>
 <a class="whatsapp-float" href="https://wa.me/212632733391" target="_blank" rel="noopener" aria-label="WhatsApp"><span aria-hidden="true">◉</span> WhatsApp</a>
 <dialog id="product-dialog" class="product-dialog"><button class="close" data-close="product-dialog" aria-label="إغلاق">×</button><div id="product-detail"></div></dialog>
 <dialog id="cart-dialog" class="cart-dialog"><div class="dialog-head"><h2 data-ar="سلة المشتريات" data-fr="Votre panier">سلة المشتريات</h2><button class="close" data-close="cart-dialog" aria-label="إغلاق">×</button></div><div id="cart-items"></div><div class="cart-summary"><div><span data-ar="المجموع" data-fr="Total">المجموع</span><strong id="cart-total">0 DH</strong></div><p data-ar="التوصيل مجاني • الدفع عند الاستلام" data-fr="Livraison offerte • Paiement à la réception">التوصيل مجاني • الدفع عند الاستلام</p><button id="checkout-open" class="primary full" data-ar="إتمام الطلب" data-fr="Commander">إتمام الطلب</button></div></dialog>
 <dialog id="checkout-dialog" class="checkout-dialog"><div class="dialog-head"><h2 data-ar="معلومات التوصيل" data-fr="Adresse de livraison">معلومات التوصيل</h2><button class="close" data-close="checkout-dialog" aria-label="إغلاق">×</button></div><form id="checkout-form"><label><span data-ar="الاسم الكامل" data-fr="Nom complet">الاسم الكامل</span><input name="name" autocomplete="name" required maxlength="100"></label><label><span data-ar="رقم الهاتف" data-fr="Téléphone">رقم الهاتف</span><input name="phone" type="tel" autocomplete="tel" required maxlength="25"></label><label><span data-ar="المدينة" data-fr="Ville">المدينة</span><input name="city" autocomplete="address-level2" required maxlength="100"></label><label><span data-ar="العنوان" data-fr="Adresse">العنوان</span><textarea name="address" autocomplete="street-address" required maxlength="300" rows="3"></textarea></label><div class="checkout-info"><span data-ar="المجموع (التوصيل مجاني)" data-fr="Total (livraison offerte)">المجموع (التوصيل مجاني)</span><strong id="checkout-total">0 DH</strong></div><p class="privacy" data-ar="المعلومات غادي تدخل فمساج واتساب ملي تضغطي. راجعيه وصيفطيه بنفسك." data-fr="Vos informations seront préparées dans un message WhatsApp. Vérifiez-le et envoyez-le vous-même.">المعلومات غادي تدخل فمساج واتساب ملي تضغطي. راجعيه وصيفطيه بنفسك.</p><button class="primary full" type="submit" data-ar="إرسال الطلب عبر واتساب" data-fr="Continuer sur WhatsApp">إرسال الطلب عبر واتساب</button></form></dialog>
 <div id="toast" role="status"></div>
+<script>
+(function(){
+  'use strict';
+  const canvas=document.getElementById('zivaro-floral-art');
+  if(!canvas)return;
+  const ctx=canvas.getContext('2d');
+  if(!ctx)return;
+  const W=canvas.width,H=canvas.height;
+  const art=document.createElement('canvas');art.width=W;art.height=H;
+  const g=art.getContext('2d');if(!g)return;
+  let seed=20261226;
+  function rand(){seed=(seed*1664525+1013904223)>>>0;return seed/4294967296}
+  function path(c,fill,draw,stroke,line=1){c.beginPath();draw(c);c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=line;c.stroke()}}
+  function grad(c,x1,y1,x2,y2,stops){const l=c.createLinearGradient(x1,y1,x2,y2);stops.forEach(([x,s])=>l.addColorStop(x,s));return l}
+  function leaf(x,y,angle,length,width,color){
+    g.save();g.translate(x,y);g.rotate(angle);
+    path(g,grad(g,-width,0,width,0,[[0,'#263d2f'],[.48,color],[1,'#789163']]),p=>{p.moveTo(0,0);p.quadraticCurveTo(-width,-length*.46,0,-length);p.quadraticCurveTo(width,-length*.54,0,0)},'#304831',.8);
+    g.strokeStyle='#9aa76b';g.globalAlpha=.55;g.beginPath();g.moveTo(0,-3);g.lineTo(0,-length+5);g.stroke();g.restore();
+  }
+  // An original arrangement of tulips, textured wrapping and a satin bow.
+  path(g,grad(g,40,72,239,173,[[0,'#60391f'],[.22,'#c99b65'],[.46,'#edc88b'],[.73,'#906238'],[1,'#53311f']]),p=>{p.moveTo(38,85);p.lineTo(91,48);p.lineTo(140,70);p.lineTo(201,44);p.lineTo(244,90);p.lineTo(163,232);p.lineTo(119,234)},'#a47745',1.2);
+  path(g,'#563621',p=>{p.moveTo(61,87);p.lineTo(100,59);p.lineTo(139,81);p.lineTo(194,57);p.lineTo(221,87);p.lineTo(143,222)},'#89603c');
+  const blooms=[
+    [110,50,-.19,1.0,0],[145,40,.04,.94,1],[178,51,.25,1.03,0],
+    [85,78,-.34,.93,1],[120,82,-.11,1.06,2],[154,70,.1,1.13,0],[195,82,.35,.95,1],
+    [99,108,-.35,1.05,0],[140,108,-.04,1.18,1],[177,109,.28,1.1,2]
+  ];
+  blooms.forEach(([x,y,a,s])=>{g.strokeStyle='#45603b';g.lineWidth=3.2;g.beginPath();g.moveTo(141,228);g.quadraticCurveTo((x+141)/2,147,x,y+12*s);g.stroke();g.strokeStyle='#78935a';g.lineWidth=.7;g.stroke()});
+  [[123,196,-.48,105,12,'#566a3d'],[155,200,.53,106,13,'#446844'],[131,178,-.77,84,13,'#617a4c'],[156,177,.78,80,10,'#5c7548'],[140,168,.02,108,12,'#506b42'],[106,143,-.63,66,8,'#6f8451'],[174,145,.62,64,9,'#6f8451']].forEach(a=>leaf(...a));
+  const palette=[['#561f32','#9c3348','#e47c81','#f6b3a2'],['#702837','#ba5360','#e99b91','#ffd2b1'],['#4e1d38','#87344e','#c95876','#f7a0a4']];
+  function tulip(x,y,angle,s,k){
+    const [dark,mid,light,edge]=palette[k];g.save();g.translate(x,y);g.rotate(angle);g.scale(s,s);
+    path(g,grad(g,-17,-19,14,20,[[0,edge],[.35,light],[.7,mid],[1,dark]]),p=>{p.moveTo(0,22);p.bezierCurveTo(-22,18,-23,-6,-18,-15);p.quadraticCurveTo(-10,-24,-4,-12);p.quadraticCurveTo(2,-29,9,-15);p.quadraticCurveTo(18,-23,20,-9);p.bezierCurveTo(23,8,13,21,0,22)},dark,.8);
+    path(g,grad(g,-18,-10,3,17,[[0,edge],[.33,light],[.75,mid],[1,dark]]),p=>{p.moveTo(-1,21);p.bezierCurveTo(-17,20,-23,2,-17,-15);p.quadraticCurveTo(-6,-14,-2,-1);p.quadraticCurveTo(4,10,-1,21)},mid,.7);
+    path(g,grad(g,15,-15,-1,20,[[0,edge],[.38,light],[.7,mid],[1,dark]]),p=>{p.moveTo(1,22);p.bezierCurveTo(17,20,23,3,18,-15);p.quadraticCurveTo(7,-11,4,1);p.quadraticCurveTo(-3,10,1,22)},mid,.7);
+    path(g,grad(g,-3,-9,6,23,[[0,light],[.38,mid],[1,dark]]),p=>{p.moveTo(0,23);p.bezierCurveTo(-11,15,-9,0,-3,-8);p.quadraticCurveTo(3,-11,7,-5);p.bezierCurveTo(12,9,8,20,0,23)});
+    g.strokeStyle=edge;g.globalAlpha=.7;g.lineWidth=.8;g.beginPath();g.moveTo(-16,-10);g.quadraticCurveTo(-17,8,-8,13);g.moveTo(15,-9);g.quadraticCurveTo(17,4,10,11);g.stroke();g.globalAlpha=1;
+    for(let i=0;i<32;i++){let px=(rand()-.5)*29,py=rand()*28-8;if(Math.abs(px)<17*(1-Math.max(0,py-10)/20)){g.fillStyle=rand()>.5?edge:dark;g.globalAlpha=.12+rand()*.2;g.fillRect(px|0,py|0,1,1);}}
+    g.restore();
+  }
+  blooms.forEach(a=>tulip(...a));
+  path(g,grad(g,49,112,164,225,[[0,'#f0ce96'],[.19,'#d7ad70'],[.45,'#a7794a'],[1,'#66402b']]),p=>{p.moveTo(38,88);p.quadraticCurveTo(75,115,102,147);p.lineTo(157,228);p.lineTo(119,240);p.lineTo(84,170)},'#c89c63',1);
+  path(g,grad(g,235,95,115,230,[[0,'#c8945e'],[.22,'#f1d49e'],[.52,'#bd8c57'],[1,'#6c4227']]),p=>{p.moveTo(244,91);p.quadraticCurveTo(210,127,183,153);p.lineTo(119,237);p.lineTo(158,238);p.lineTo(199,166)},'#ba8c55',1);
+  path(g,grad(g,112,234,163,273,[[0,'#b58651'],[.45,'#e6bd82'],[.75,'#966032'],[1,'#6d4228']]),p=>{p.moveTo(122,220);p.lineTo(159,220);p.lineTo(172,267);p.quadraticCurveTo(141,278,109,266)},'#8d613e');
+  g.save();g.globalAlpha=.35;g.strokeStyle='#f8deb0';g.lineWidth=.65;[[45,96,121,214],[61,117,130,218],[228,108,152,220],[215,126,158,215],[127,242,120,264],[145,242,144,269],[155,241,163,266]].forEach(l=>{g.beginPath();g.moveTo(l[0],l[1]);g.lineTo(l[2],l[3]);g.stroke()});g.restore();
+  const ribbon=grad(g,99,220,177,249,[[0,'#6b2639'],[.32,'#db8991'],[.57,'#b24b64'],[1,'#6c2637']]);
+  path(g,ribbon,p=>{p.moveTo(140,231);p.quadraticCurveTo(110,206,96,220);p.quadraticCurveTo(103,238,136,236);p.quadraticCurveTo(175,206,183,222);p.quadraticCurveTo(181,239,143,236)},'#672638');
+  path(g,ribbon,p=>{p.moveTo(138,233);p.quadraticCurveTo(127,250,116,257);p.lineTo(126,260);p.lineTo(130,270);p.quadraticCurveTo(142,248,142,239);p.quadraticCurveTo(149,252,162,267);p.lineTo(163,257);p.lineTo(173,254);p.quadraticCurveTo(153,244,145,233)},'#733247');
+  path(g,'#c46d7e',p=>{p.moveTo(134,229);p.quadraticCurveTo(141,226,148,230);p.lineTo(147,239);p.quadraticCurveTo(140,242,134,238)},'#e09a9e');
+  // Soft drifting petals stay confined to the final section.
+  const flakes=Array.from({length:24},()=>({x:rand()*W,y:rand()*H,s:1.1+rand()*2.5,v:9+rand()*18,phase:rand()*Math.PI*2,spin:rand()-.5,color:rand()>.55?'#d47b82':'#ba8c66'}));
+  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let frame=0,running=false,last=0,elapsed=0;
+  function draw(t){
+    ctx.clearRect(0,0,W,H);
+    ctx.save();ctx.translate(W/2,255);ctx.rotate(reduced.matches?0:Math.sin(t*.55)*.018);ctx.translate(-W/2,-255);ctx.drawImage(art,0,0);ctx.restore();
+    flakes.forEach(p=>{const y=(p.y+t*p.v)% (H+20)-10;const x=p.x+Math.sin(t*.7+p.phase)*15;ctx.save();ctx.translate(x,y);ctx.rotate(p.phase+t*p.spin);ctx.globalAlpha=.58+.24*Math.sin(p.phase+t);path(ctx,p.color,c=>{c.moveTo(0,-p.s);c.quadraticCurveTo(p.s*1.6,-p.s*.55,p.s,p.s*.35);c.quadraticCurveTo(0,p.s*1.4,-p.s*.55,p.s*.4);c.quadraticCurveTo(-p.s,-p.s*.8,0,-p.s)});ctx.restore()});
+  }
+  function tick(now){if(!running)return;if(last)elapsed+=Math.min(now-last,60)/1000;last=now;draw(elapsed);frame=requestAnimationFrame(tick)}
+  function stop(){running=false;last=0;cancelAnimationFrame(frame)}
+  function start(){if(running||reduced.matches)return;running=true;frame=requestAnimationFrame(tick)}
+  draw(0);
+  if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?start():stop())});o.observe(canvas)}else start();
+  if(reduced.addEventListener)reduced.addEventListener('change',()=>{if(reduced.matches){stop();draw(0)}else if(canvas.getBoundingClientRect().bottom>0&&canvas.getBoundingClientRect().top<window.innerHeight)start()});
+})();
+</script>
 </body></html>
