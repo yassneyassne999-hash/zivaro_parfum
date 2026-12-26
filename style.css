@@ -25,3 +25,10 @@ dialog{border:1px solid var(--line);background:var(--paper);color:var(--ink);pad
 .add.sold-out,.primary.sold-out{background:#e6e0db;border-color:#d9d1c9;color:#6e625c;opacity:1;cursor:not-allowed}
 @media(max-width:1000px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.product,.perfume-product{grid-column:span 1}}
 @media(max-width:650px){.perfume-product{grid-column:1/-1}.perfume-product .photo-button{aspect-ratio:1.35/1}.perfume-product .product-info{padding:15px}.perfume-product .product-description{font-size:12px}.perfume-product .product-bottom{display:flex}.perfume-product .add{width:auto}.perfume-detail .photo-button{height:280px}}
+
+/* ZIVARO official brand artwork and accessories gift pack */
+.hero-brand{padding:38px 8%;background:#181719 url("assets/hero-satin.webp") center/cover no-repeat;place-items:center}
+.hero-brand>img.hero-logo{width:min(78%,440px);height:auto;max-height:unset;aspect-ratio:1;object-fit:contain;border-radius:50%;box-shadow:0 16px 50px #0008}
+.accessory-pack .photo-button{background:#e9ded1}
+.accessory-pack .product-photo{object-fit:contain}
+@media(max-width:650px){.hero-brand{height:300px;padding:20px}.hero-brand>img.hero-logo{width:auto;height:min(100%,250px);max-width:90%;border-radius:50%;object-position:center}}
