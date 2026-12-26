@@ -1,6 +1,7 @@
 'use strict';
 const PRODUCTS=[
-{id:'parfum',category:'parfum',price:149,photo:'assets/parfums.webp',ar:'باك العطور المختار',fr:'Coffret de 4 parfums',arDescription:'4 عطور × 30ml: Kayali Vanilla، Prada Paradoxe، Givenchy L’Interdit، Jean Paul Gaultier La Belle. صورة الروائح للتوضيح.',frDescription:'4 parfums de 30 ml : Kayali Vanilla, Prada Paradoxe, Givenchy L’Interdit, Jean Paul Gaultier La Belle. Visuel des fragrances à titre illustratif.'},
+{id:'parfum',category:'parfum',price:149,photo:'assets/pack-femme-2026.webp',ar:'باك العطور النسائية',fr:'Pack Femme · 4 parfums',arDescription:'4 عطور × 30ml: Kayali Vanilla، Prada Paradoxe، Givenchy L’Interdit، Jean Paul Gaultier La Belle. صورة الروائح للتوضيح.',frDescription:'4 parfums de 30 ml : Kayali Vanilla, Prada Paradoxe, Givenchy L’Interdit, Jean Paul Gaultier La Belle. Visuel des fragrances à titre illustratif.'},
+{id:'parfum-homme',category:'parfum',price:149,soldOut:true,photo:'assets/pack-homme-2026.webp',ar:'باك العطور الرجالية',fr:'Pack Homme · 4 parfums',arDescription:'Dior Homme Intense، Lacoste Blanc، Stronger With You Intensely، Jean Paul Gaultier Le Male. صورة الروائح للتوضيح.',frDescription:'Dior Homme Intense, Lacoste Blanc, Stronger With You Intensely, Jean Paul Gaultier Le Male. Visuel des fragrances à titre illustratif.'},
 {id:'necklace',category:'bijou',price:99,photo:'assets/collier.webp',ar:'قلادة هدية أنيقة',fr:'Collier cadeau',arDescription:'قلادة بتعليقات مميزة، مثالية لكل إطلالة.',frDescription:'Collier à pendentifs, pour une attention délicate.'},
 {id:'rings',category:'bijou',price:99,photo:'assets/bagues.webp',ar:'مجموعة خواتم هدية',fr:'Coffret de bagues',arDescription:'مجموعة خواتم بتصاميم ذهبية ولامعة في علبة هدية.',frDescription:'Une sélection de bagues aux finitions dorées et brillantes.'},
 {id:'bracelets',category:'bijou',price:149,photo:null,ar:'مجموعة أساور عصرية',fr:'Ensemble de bracelets',arDescription:'مجموعة أساور بتصاميم أنيقة. تواصلي معنا لمشاهدة الصور.',frDescription:'Ensemble de bracelets aux détails élégants. Contactez-nous pour les photos.'}
@@ -13,7 +14,7 @@ function get(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fal
 function save(key,value){try{localStorage.setItem(key,JSON.stringify(value))}catch{}}
 let language=get('zivaro-language','ar')==='fr'?'fr':'ar';
 let stored=get('zivaro-cart-v2',{});
-let cart={};for(const p of PRODUCTS){const n=Number(stored?.[p.id]);if(Number.isInteger(n)&&n>0)cart[p.id]=Math.min(n,99)}
+let cart={};for(const p of PRODUCTS){const n=Number(stored?.[p.id]);if(!p.soldOut&&Number.isInteger(n)&&n>0)cart[p.id]=Math.min(n,99)}
 let filter='all',selected=null,detailQty=1,toastTimer;
 const productDialog=$('#product-dialog'),cartDialog=$('#cart-dialog'),checkoutDialog=$('#checkout-dialog');
 const total=()=>PRODUCTS.reduce((sum,p)=>sum+(cart[p.id]||0)*p.price,0);
@@ -21,15 +22,17 @@ const count=()=>Object.values(cart).reduce((sum,n)=>sum+n,0);
 const category=p=>p.category==='parfum'?t('عطور','Parfums'):t('إكسسوارات','Bijoux');
 const desc=p=>p[language+'Description'];
 function photo(p){return p.photo?'<img class="product-photo" src="'+p.photo+'" alt="'+p[language]+'" loading="lazy">':'<div class="placeholder"><strong>ZIVARO</strong><span>'+t('الصورة غير متوفرة حالياً','Photo à venir')+'</span></div>'}
+const soldOutText=()=>t('نفد المخزون','Rupture de stock');
+const shippingText=()=>t('توصيل فابور','Livraison offerte');
 function renderProducts(){
  const query=$('#search').value.trim().toLowerCase();
  const visible=PRODUCTS.filter(p=>(filter==='all'||p.category===filter)&&(!query||[p.ar,p.fr,p.arDescription,p.frDescription].join(' ').toLowerCase().includes(query)));
- $('#products').innerHTML=visible.length?visible.map(p=>'<article class="product"><button class="photo-button" data-detail="'+p.id+'" aria-label="'+p[language]+'"><span class="product-label">'+category(p)+'</span>'+photo(p)+'</button><div class="product-info"><h3><button data-detail="'+p.id+'">'+p[language]+'</button></h3><p class="product-description">'+desc(p)+'</p><div class="product-bottom"><strong class="price">'+money(p.price)+'</strong><button class="add" data-add="'+p.id+'">'+t('أضيفي للسلة','Ajouter')+'</button></div></div></article>').join(''):'<div class="empty-results">'+t('ما لقيناش منتجات بهذا البحث.','Aucun produit ne correspond à votre recherche.')+'</div>';
+ $('#products').innerHTML=visible.length?visible.map(p=>'<article class="product '+(p.category==='parfum'?'perfume-product':'')+(p.soldOut?' sold-out-product':'')+'"><button class="photo-button" data-detail="'+p.id+'" aria-label="'+p[language]+'"><span class="product-label">'+category(p)+'</span>'+photo(p)+(p.soldOut?'<span class="stock-badge">'+soldOutText()+'</span>':'')+'</button><div class="product-info"><h3><button data-detail="'+p.id+'">'+p[language]+'</button></h3><p class="product-description">'+desc(p)+'</p><div class="shipping-note">'+shippingText()+'</div><div class="product-bottom"><strong class="price">'+money(p.price)+'</strong>'+(p.soldOut?'<button class="add sold-out" disabled>'+soldOutText()+'</button>':'<button class="add" data-add="'+p.id+'">'+t('أضيفي للسلة','Ajouter')+'</button>')+'</div></div></article>').join(''):'<div class="empty-results">'+t('ما لقيناش منتجات بهذا البحث.','Aucun produit ne correspond à votre recherche.')+'</div>';
 }
 function setFilter(next){filter=['all','parfum','bijou'].includes(next)?next:'all';document.querySelectorAll('.filter').forEach(b=>{const active=b.dataset.filter===filter;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});renderProducts()}
 function renderDetail(){
  const p=product(selected);if(!p)return;
- $('#product-detail').innerHTML='<div class="detail"><div class="photo-button">'+photo(p)+'</div><div class="detail-content"><span class="overline">'+category(p)+'</span><h2>'+p[language]+'</h2><strong class="price">'+money(p.price)+'</strong><p>'+desc(p)+'</p><p>'+t('التوصيل مجاني • الدفع عند الاستلام','Livraison offerte • Paiement à la réception')+'</p><div class="detail-quantity"><span>'+t('الكمية','Quantité')+'</span><div class="quantity"><button data-detail-qty="-1" aria-label="-">−</button><span>'+detailQty+'</span><button data-detail-qty="1" aria-label="+">+</button></div></div><button class="primary full" data-detail-add="'+p.id+'">'+t('أضيفي للسلة','Ajouter au panier')+'</button><button class="primary full" data-buy="'+p.id+'">'+t('اطلبي الآن','Commander maintenant')+'</button></div></div>';
+ $('#product-detail').innerHTML='<div class="detail '+(p.category==='parfum'?'perfume-detail':'')+'"><div class="photo-button">'+photo(p)+'</div><div class="detail-content"><span class="overline">'+category(p)+'</span><h2>'+p[language]+'</h2><strong class="price">'+money(p.price)+'</strong><p>'+desc(p)+'</p><p>'+t('التوصيل مجاني • الدفع عند الاستلام','Livraison offerte • Paiement à la réception')+'</p>'+(p.soldOut?'<button class="primary full sold-out" disabled>'+soldOutText()+'</button>':'<div class="detail-quantity"><span>'+t('الكمية','Quantité')+'</span><div class="quantity"><button data-detail-qty="-1" aria-label="-">−</button><span>'+detailQty+'</span><button data-detail-qty="1" aria-label="+">+</button></div></div><button class="primary full" data-detail-add="'+p.id+'">'+t('أضيفي للسلة','Ajouter au panier')+'</button><button class="primary full" data-buy="'+p.id+'">'+t('اطلبي الآن','Commander maintenant')+'</button>')+'</div></div>';
 }
 function renderCart(){
  $('#cart-count').textContent=count();
@@ -39,7 +42,7 @@ function renderCart(){
  $('#cart-items').innerHTML=count()?PRODUCTS.filter(p=>cart[p.id]).map(p=>'<article class="cart-row">'+photo(p)+'<div><h3>'+p[language]+'</h3><span class="price">'+money(p.price*cart[p.id])+'</span></div><div class="quantity"><button data-cart-id="'+p.id+'" data-delta="-1" aria-label="'+t('إنقاص الكمية','Diminuer la quantité')+'">−</button><span>'+cart[p.id]+'</span><button data-cart-id="'+p.id+'" data-delta="1" aria-label="'+t('زيادة الكمية','Augmenter la quantité')+'">+</button></div></article>').join(''):'<p class="empty-results">'+t('السلة فارغة.','Votre panier est vide.')+'</p>';
  save('zivaro-cart-v2',cart);
 }
-function add(id,n=1){if(!product(id))return;cart[id]=Math.min(99,(cart[id]||0)+n);renderCart();showToast(t('تمت الإضافة للسلة','Ajouté au panier'))}
+function add(id,n=1){if(!product(id)||product(id).soldOut)return;cart[id]=Math.min(99,(cart[id]||0)+n);renderCart();showToast(t('تمت الإضافة للسلة','Ajouté au panier'))}
 function showToast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('show'),2000)}
 function setLanguage(next){
  language=next;document.documentElement.lang=language;document.documentElement.dir=language==='ar'?'rtl':'ltr';save('zivaro-language',language);
@@ -62,7 +65,7 @@ document.addEventListener('click',e=>{
  if(b.dataset.detailQty){detailQty=Math.min(99,Math.max(1,detailQty+Number(b.dataset.detailQty)));renderDetail()}
  if(b.dataset.detailAdd){add(b.dataset.detailAdd,detailQty);openCart()}
  if(b.dataset.buy){add(b.dataset.buy,detailQty);openCheckout()}
- if(b.dataset.cartId){const id=b.dataset.cartId;cart[id]=Math.min(99,(cart[id]||0)+Number(b.dataset.delta));if(cart[id]<=0)delete cart[id];renderCart()}
+ if(b.dataset.cartId){const id=b.dataset.cartId;if(!product(id)||product(id).soldOut)return;cart[id]=Math.min(99,(cart[id]||0)+Number(b.dataset.delta));if(cart[id]<=0)delete cart[id];renderCart()}
  if(b.dataset.close)document.getElementById(b.dataset.close).close();
 });
 $('#search').addEventListener('input',renderProducts);
